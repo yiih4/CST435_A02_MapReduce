@@ -1,7 +1,7 @@
 Python MapReduce implementation of **Sentiment-Stratified Bag-of-Words (BoW)** on the Kaggle **Amazon Fine Food Reviews** dataset (`Reviews.csv`), using Python's standard library plus **NLTK** for built-in English stopword removal.
 
 # Data Source
-Download data source from https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews?resource=download
+Download data source `Review.csv` from https://www.kaggle.com/datasets/snap/amazon-fine-food-reviews?resource=download
 
 # File Structure
 
