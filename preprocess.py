@@ -24,12 +24,12 @@ with (
     for row in reader:
         total_rows += 1
 
-        # Skip rows with invalid rating
         try:
             score = int(row["Score"])
         except (ValueError, KeyError):
             continue
-
+        
+        # assign sentiment based on score
         if score >= 4:
             sentiment = "positive"
         elif score == 3:
@@ -37,14 +37,14 @@ with (
         else:
             sentiment = "negative"
 
-        # Remove duplicate reviews for product variants
+        # remove duplicate reviews for product variants
         dedup_key = (row["UserId"], row["Time"], row["Text"])
         if dedup_key in seen_reviews:
             duplicates += 1
             continue
         seen_reviews.add(dedup_key)
 
-        # Combine Summary + Text and replace newlines/tabs with spaces
+        # combine Summary + Text and replace newlines/tabs with spaces
         text = (row["Summary"] + " " + row["Text"]).replace("\r", " ").replace("\n", " ").replace("\t", " ").strip()
         if not text:
             continue

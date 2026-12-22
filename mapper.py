@@ -47,7 +47,7 @@ for line in infile:
 
     # emit key-value pair: "sentiment:word\t1"
     for word in words:
-        if len(word) >= 3 and word not in STOPWORDS:
+        if word not in STOPWORDS:
             print(f"{sentiment}:{word}\t1")
 
 if len(sys.argv) > 1:
